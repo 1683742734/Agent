@@ -1,0 +1,95 @@
+agents:
+  coordinator:
+    name: "Coordinator"
+    priority: 1
+    timeout: 300
+    max_retries: 3
+
+  analyzer:
+    name: "CodeAnalyzer"
+    priority: 2
+    timeout: 180
+    max_retries: 2
+    capabilities:
+      - "ast_parsing"
+      - "dependency_analysis"
+      - "pattern_detection"
+      - "code_metrics"
+
+  security:
+    name: "SecurityScanner"
+    priority: 2
+    timeout: 180
+    max_retries: 2
+    capabilities:
+      - "vulnerability_scan"
+      - "static_analysis"
+      - "risk_assessment"
+      - "dependency_check"
+
+  optimizer:
+    name: "PerformanceOptimizer"
+    priority: 3
+    timeout: 240
+    max_retries: 2
+    capabilities:
+      - "performance_analysis"
+      - "refactoring_suggestions"
+      - "code_metrics"
+      - "bottleneck_detection"
+
+  pr_generator:
+    name: "PRGenerator"
+    priority: 4
+    timeout: 300
+    max_retries: 2
+    capabilities:
+      - "patch_generation"
+      - "documentation"
+      - "review_summary"
+      - "changelog_creation"
+
+  feedback:
+    name: "FeedbackHandler"
+    priority: 5
+    timeout: 120
+    max_retries: 1
+    capabilities:
+      - "feedback_processing"
+      - "revision_suggestions"
+      - "approval_tracking"
+
+github:
+  webhook_secret: "${GITHUB_WEBHOOK_SECRET}"
+  app_id: "${GITHUB_APP_ID}"
+  private_key: "${GITHUB_PRIVATE_KEY}"
+  repositories: []
+  auto_review: true
+  require_approval: true
+
+llm:
+  provider: "openai"
+  model: "gpt-4-turbo-preview"
+  temperature: 0.7
+  max_tokens: 4096
+  api_base: "https://api.openai.com/v1"
+  api_key: "${OPENAI_API_KEY}"
+
+workflow:
+  max_parallel_agents: 3
+  result_aggregation: "weighted"
+  confidence_threshold: 0.8
+  auto_merge_threshold: 0.95
+  max_iterations: 5
+
+processing:
+  batch_size: 50
+  rate_limit: 600
+  cache_ttl: 3600
+  enable_cache: true
+
+logging:
+  level: "INFO"
+  format: "json"
+  output: "file"
+  rotation: "daily"

@@ -1,0 +1,10 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+httpx==0.26.0
+aiofiles==23.2.1
+python-dotenv==1.0.0
+pyyaml==6.0.1
+asyncio-log==0.4.1
+structlog==24.1.0
